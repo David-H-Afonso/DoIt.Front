@@ -13,8 +13,27 @@ dist-ssr
 *.local
 cypress/screenshots/
 cypress/videos/
+cypress/downloads/
 coverage/
 .tmp/
+
+# Private Vite configuration and local build/test output
+.env
+.env.*
+!.env.example
+!.env.*.example
+.vite/
+*.tsbuildinfo
+test-results/
+playwright-report/
+/artifacts/
+*.casaos.local.yml
+*.casaos.local.yaml
+
+# Local working notes
+AI_CONTEXT*.md
+AI_RULES.md
+AGENTS.md
 
 # Editor directories and files
 .vscode/*

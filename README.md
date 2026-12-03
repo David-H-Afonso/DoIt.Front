@@ -1,19 +1,31 @@
 # DoIt Frontend
 
-React 19 + TypeScript + Vite frontend for DoIt `v0.6.0`.
+[Español](README.es.md) · [API](https://github.com/David-H-Afonso/DoIt.Api) · [Changelog](CHANGELOG.md) · [Actions](https://github.com/David-H-Afonso/DoIt.Front/actions)
 
-See [CHANGELOG.md](CHANGELOG.md) for this minor version's task controls and app-wide mobile-first UI changes. Deploy it together with DoIt.Api `0.6.0`.
+DoIt is a mobile-first web app for personal and shared household tasks, recurring routines, calendars and reminders. This repository contains the React, TypeScript and Vite frontend; DoIt API stores accounts, tasks and notification settings.
 
-## Commands
+## Run locally
+
+Use **Node.js 22.12 or later in the 22.x series**, **npm 10**, and a running [DoIt API](https://github.com/David-H-Afonso/DoIt.Api) **0.6.0 or later** for the task controls below.
+
+```sh
+git clone https://github.com/David-H-Afonso/DoIt.Front.git
+cd DoIt.Front
+npm ci --include=optional
+npm run dev -- --host localhost
+```
+
+Open **http://localhost:5173** and sign in. The development server proxies `/api` to **http://localhost:5098**. An optional `VITE_API_URL` in `.env.local` sets the API origin (without `/api`); allow the web origin on the API if the browser connects to it directly. Keep credentials out of browser configuration.
+
+## Build and test
 
 ```powershell
-npm ci --include=optional
-npm run dev
 npm run build
 npm run lint
 npm run test
-npm run cypress:run
 ```
+
+The build produces `dist/`. Start the dev server before `npm run cypress:run`; the focused specs are listed below. The published `ghcr.io/david-h-afonso/doit.front:latest` image serves the app through nginx. Put it on the API network with `doit-api:8080` reachable for same-origin `/api` requests.
 
 ## Notes
 
@@ -26,6 +38,7 @@ npm run cypress:run
 
 - Commit `package-lock.json` and use `npm ci --include=optional` for a clean, reproducible installation. Do not bypass the lockfile with
   `--package-lock=false`: fresh peer-dependency resolution can hit npm 10's Arborist `edgesOut` crash even when the locked installation works.
+- If npm 11 reports missing `@parcel/watcher-*` variants, retry with npm 10, as used for the checked installation, before changing the lockfile.
 - The lint/unit-test/build CI job and Docker build skip the unused Cypress browser download with `CYPRESS_INSTALL_BINARY=0`. This does not
   disable npm lifecycle scripts or skip Vitest tests. Local Cypress runs still need its browser binary (installed normally by `npm ci`, or with `npx cypress install`).
 
@@ -64,3 +77,7 @@ npm run cypress:run -- --spec cypress/e2e/task-notifications.cy.ts
 npm run cypress:run -- --spec cypress/e2e/task-completion.cy.ts
 npm run cypress:run -- --spec cypress/e2e/responsive-workspace.cy.ts
 ```
+
+## Support and license
+
+If the UI cannot connect, check `/api/health` on DoIt API and the browser's API origin. Report reproducible problems in [GitHub Issues](https://github.com/David-H-Afonso/DoIt.Front/issues). [MIT](LICENSE.md).
