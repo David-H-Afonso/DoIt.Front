@@ -1,9 +1,25 @@
 {
+  "access": {
+    "title": "Acceso a tu cuenta",
+    "email": "Correo (opcional)",
+    "emailDescription": "Con el correo puedes entrar igual que con tu usuario.",
+    "emailSaved": "Correo guardado",
+    "emailTaken": "Ese correo ya se está usando",
+    "emailError": "No se pudo guardar el correo",
+    "sessions": "Sesiones abiertas",
+    "sessionsError": "No se pudieron cargar o cerrar las sesiones.",
+    "unknownDevice": "Dispositivo desconocido",
+    "started": "Abierta el",
+    "lastUsed": "Último uso",
+    "current": "Esta sesión",
+    "closeOthers": "Cerrar las demás sesiones"
+  },
   "auth": {
     "title": "Entrar",
     "welcome": "Bienvenido",
     "createAccount": "Crea tu cuenta",
     "username": "Usuario",
+    "usernameOrEmail": "Usuario o correo",
     "displayName": "Nombre visible",
     "password": "Contraseña",
     "login": "Entrar",

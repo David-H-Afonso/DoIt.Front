@@ -1,6 +1,7 @@
 export type AuthUser = {
 	id: string
 	username: string
+	email?: string | null
 	displayName: string
 	role: string
 	preferredLocale: string
@@ -8,6 +9,14 @@ export type AuthUser = {
 	createdAt: string
 	updatedAt: string
 	lastLoginAt?: string | null
+}
+
+export type UserSession = {
+	id: string
+	device?: string | null
+	startedAt: string
+	lastUsedAt: string
+	isCurrent: boolean
 }
 
 export type AuthResponse = {
@@ -29,6 +38,7 @@ export type RegisterRequest = LoginRequest & {
 }
 
 export type CreateUserRequest = RegisterRequest & {
+	email?: string
 	role?: string | null
 }
 
@@ -37,6 +47,8 @@ export type UpdateUserRequest = {
 	locale?: string | null
 	role?: string | null
 	isActive: boolean
+	/** Omitted leaves it as it is; empty removes it. */
+	email?: string
 }
 
 export type ResetUserPasswordRequest = {

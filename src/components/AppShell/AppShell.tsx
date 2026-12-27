@@ -26,6 +26,8 @@ const navItems = [
 	{ to: '/profile', labelKey: 'navigation.profile', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0' },
 ]
 
+const MAX_TIMER_DELAY = 2 ** 31 - 1
+
 export default function AppShell() {
 	const { t } = useI18n()
 	const dispatch = useAppDispatch()
@@ -113,7 +115,8 @@ export default function AppShell() {
 			return
 		}
 
-		const refreshIn = Math.max(1000, new Date(accessTokenExpiresAt).getTime() - Date.now() - 60_000)
+		// Browsers fire longer delays at once; a token that outlives this one is just renewed early.
+		const refreshIn = Math.min(MAX_TIMER_DELAY, Math.max(1000, new Date(accessTokenExpiresAt).getTime() - Date.now() - 60_000))
 		const timer = window.setTimeout(() => {
 			void dispatch(refreshSession())
 		}, refreshIn)

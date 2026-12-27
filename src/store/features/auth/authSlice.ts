@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { AuthService } from '@/services'
+import { ApiError } from '@/services/httpClient'
 import type { AuthResponse, AuthUser, LoginRequest, RegisterRequest } from '@/models/auth'
 
 type AuthState = {
@@ -38,7 +39,13 @@ export const refreshSession = createAsyncThunk(
 			return rejectWithValue('missing_refresh_token')
 		}
 
-		return AuthService.refresh(state.auth.refreshToken)
+		try {
+			return await AuthService.refresh(state.auth.refreshToken)
+		} catch (error) {
+			// Only a refusal ends the session; while the server is restarting it is kept.
+			if (error instanceof ApiError && error.status === 401) return rejectWithValue('refused')
+			throw error
+		}
 	}
 )
 
@@ -56,6 +63,9 @@ export const authSlice = createSlice({
 	initialState,
 	reducers: {
 		logoutLocal: () => initialState,
+		setUser: (state, action: PayloadAction<AuthUser>) => {
+			state.user = action.payload
+		},
 		clearAuthError: (state) => {
 			state.error = null
 		},
@@ -89,7 +99,8 @@ export const authSlice = createSlice({
 			.addCase(refreshSession.fulfilled, (state, action) => {
 				applyAuth(state, action.payload as AuthResponse)
 			})
-			.addCase(refreshSession.rejected, (state) => {
+			.addCase(refreshSession.rejected, (state, action) => {
+				if (!action.payload) return
 				state.accessToken = null
 				state.refreshToken = null
 				state.accessTokenExpiresAt = null
@@ -99,5 +110,5 @@ export const authSlice = createSlice({
 	},
 })
 
-export const { logoutLocal, clearAuthError } = authSlice.actions
+export const { logoutLocal, setUser, clearAuthError } = authSlice.actions
 export const authReducer = authSlice.reducer

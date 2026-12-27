@@ -5,6 +5,9 @@ export const apiRoutes = {
 		refresh: '/api/auth/refresh',
 		logout: '/api/auth/logout',
 		me: '/api/auth/me',
+		email: '/api/auth/email',
+		sessions: '/api/auth/sessions',
+		session: (id: string) => `/api/auth/sessions/${id}`,
 	},
 	integrations: {
 		household: {

@@ -1,9 +1,25 @@
 {
+  "access": {
+    "title": "Account access",
+    "email": "Email (optional)",
+    "emailDescription": "You can sign in with the email, just like with your username.",
+    "emailSaved": "Email saved",
+    "emailTaken": "That email is already in use",
+    "emailError": "The email could not be saved",
+    "sessions": "Open sessions",
+    "sessionsError": "The sessions could not be loaded or closed.",
+    "unknownDevice": "Unknown device",
+    "started": "Started",
+    "lastUsed": "Last used",
+    "current": "This session",
+    "closeOthers": "Close the other sessions"
+  },
   "auth": {
     "title": "Sign in",
     "welcome": "Welcome back",
     "createAccount": "Create your account",
     "username": "Username",
+    "usernameOrEmail": "Username or email",
     "displayName": "Display name",
     "password": "Password",
     "login": "Sign in",

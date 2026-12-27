@@ -6,6 +6,7 @@ import { createTask, fetchTasks } from '@/store/features/tasks/tasksSlice'
 import { createZone, fetchZones } from '@/store/features/zones/zonesSlice'
 import { createUser, fetchUsers, resetUserPassword, updateUser } from '@/store/features/users/usersSlice'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import AccountAccess from './AccountAccess'
 import { useToast } from '@/components/Toasts/useToast'
 import type { CreateTaskRequest } from '@/models/task'
 import { AuthService, BackupService, NotificationService } from '@/services'
@@ -55,6 +56,7 @@ export default function ProfilePage() {
 	const [createUserOpen, setCreateUserOpen] = useState(false)
 	const [editingUserId, setEditingUserId] = useState<string | null>(null)
 	const [editingDisplayName, setEditingDisplayName] = useState('')
+	const [editingEmail, setEditingEmail] = useState('')
 	const [editingRole, setEditingRole] = useState('User')
 	const [passwordUserId, setPasswordUserId] = useState<string | null>(null)
 	const [resetPassword, setResetPassword] = useState('')
@@ -237,7 +239,7 @@ export default function ProfilePage() {
 		if (!editingUserId) return
 		const target = users.find((candidate) => candidate.id === editingUserId)
 		if (!target) return
-		const result = await dispatch(updateUser({ id: target.id, request: { displayName: editingDisplayName, locale: target.preferredLocale, role: editingRole, isActive: target.isActive } }))
+		const result = await dispatch(updateUser({ id: target.id, request: { displayName: editingDisplayName, locale: target.preferredLocale, role: editingRole, isActive: target.isActive, email: editingEmail.trim() } }))
 		if (updateUser.rejected.match(result)) {
 			showToast({ type: 'error', title: result.error.message ?? t('toasts.error') })
 			return
@@ -449,7 +451,7 @@ export default function ProfilePage() {
 				{createUserOpen ? <form className='profile-admin-create' onSubmit={submitCreateUser}>
 					<label>{t('auth.username')}<input required minLength={3} value={newUsername} onChange={(event) => setNewUsername(event.target.value)} /></label>
 					<label>{t('auth.displayName')}<input required value={newDisplayName} onChange={(event) => setNewDisplayName(event.target.value)} /></label>
-					<label>{t('auth.password')}<input required minLength={8} type='password' value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /></label>
+					<label>{t('auth.password')}<input required type='password' value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /></label>
 					<label>{t('profile.role')}<select value={newRole} onChange={(event) => setNewRole(event.target.value)}><option value='User'>{t('profile.userRole')}</option><option value='Admin'>{t('profile.adminRole')}</option></select></label>
 					<button className='primary-action' type='submit'>{t('profile.createUser')}</button>
 				</form> : null}
@@ -460,22 +462,25 @@ export default function ProfilePage() {
 						<div className='profile-user-row__identity'><strong>{target.displayName}</strong><span>@{target.username} · {target.role}</span></div>
 						<div className='profile-user-row__status'><span className={target.isActive ? 'is-active' : 'is-inactive'}>{target.isActive ? t('profile.active') : t('profile.inactive')}</span></div>
 						<div className='profile-user-row__actions'>
-							<button className='secondary-action' type='button' aria-expanded={editingUserId === target.id} onClick={() => { setPasswordUserId(null); if (editingUserId === target.id) { setEditingUserId(null) } else { setEditingUserId(target.id); setEditingDisplayName(target.displayName); setEditingRole(target.role) } }}>{editingUserId === target.id ? t('common.cancel') : t('profile.editUser')}</button>
+							<button className='secondary-action' type='button' aria-expanded={editingUserId === target.id} onClick={() => { setPasswordUserId(null); if (editingUserId === target.id) { setEditingUserId(null) } else { setEditingUserId(target.id); setEditingDisplayName(target.displayName); setEditingEmail(target.email ?? ''); setEditingRole(target.role) } }}>{editingUserId === target.id ? t('common.cancel') : t('profile.editUser')}</button>
 							<button className='secondary-action' type='button' aria-expanded={passwordUserId === target.id} onClick={() => { setEditingUserId(null); if (passwordUserId === target.id) { setPasswordUserId(null) } else { setPasswordUserId(target.id); setResetPassword('') } }}>{t('profile.resetPassword')}</button>
 							<button className='link-action' type='button' disabled={target.id === user?.id} onClick={() => void toggleUser(target)}>{target.isActive ? t('profile.deactivate') : t('profile.activate')}</button>
 						</div>
 						{editingUserId === target.id ? <form className='profile-user-form' onSubmit={submitUpdateUser}>
 							<label>{t('auth.displayName')}<input required value={editingDisplayName} onChange={(event) => setEditingDisplayName(event.target.value)} /></label>
+							<label>{t('access.email')}<input type='email' maxLength={254} value={editingEmail} onChange={(event) => setEditingEmail(event.target.value)} /></label>
 							<label>{t('profile.role')}<select value={editingRole} onChange={(event) => setEditingRole(event.target.value)}><option value='User'>{t('profile.userRole')}</option><option value='Admin'>{t('profile.adminRole')}</option></select></label>
 							<button className='primary-action' type='submit'>{t('common.save')}</button>
 						</form> : null}
 						{passwordUserId === target.id ? <form className='profile-user-form' onSubmit={submitResetPassword}>
-							<label>{t('profile.newPassword')}<input required minLength={8} type='password' value={resetPassword} onChange={(event) => setResetPassword(event.target.value)} /></label>
+							<label>{t('profile.newPassword')}<input required type='password' value={resetPassword} onChange={(event) => setResetPassword(event.target.value)} /></label>
 							<button className='primary-action' type='submit'>{t('profile.savePassword')}</button>
 						</form> : null}
 					</article>)}
 				</div>
 			</section> : null}
+
+			{accessToken ? <AccountAccess accessToken={accessToken} /> : null}
 
 			<section className='profile-import-card' aria-labelledby='profile-import-title'>
 				<div className='profile-card__header'>

@@ -35,7 +35,7 @@ export default function LoginPage() {
 				<h1>{mode === 'login' ? t('auth.welcome') : t('auth.createAccount')}</h1>
 
 				<label>
-					{t('auth.username')}
+					{t(mode === 'login' ? 'auth.usernameOrEmail' : 'auth.username')}
 					<input value={username} onChange={(event) => setUsername(event.target.value)} autoComplete='username' required />
 				</label>
 
@@ -48,7 +48,7 @@ export default function LoginPage() {
 
 				<label>
 					{t('auth.password')}
-					<input value={password} onChange={(event) => setPassword(event.target.value)} type='password' autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength={8} />
+					<input value={password} onChange={(event) => setPassword(event.target.value)} type='password' autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required />
 				</label>
 
 				{mode === 'register' ? <small>{t('auth.hint')}</small> : null}

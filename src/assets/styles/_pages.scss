@@ -289,7 +289,7 @@
 	.profile-user-row { grid-template-columns: minmax(0, 1fr) auto auto; }
 	.profile-user-row__actions { grid-column: auto; justify-content: end; }
 	.profile-user-row__actions button { padding-inline: 8px; }
-	.profile-user-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.profile-user-form { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
 	.profile-user-form button { justify-self: start; }
 }
 @media (pointer: coarse) {

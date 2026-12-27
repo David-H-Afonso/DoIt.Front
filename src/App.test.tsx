@@ -15,7 +15,7 @@ describe('App', () => {
 		)
 
 	expect(screen.getByRole('heading', { name: 'Bienvenido' })).toBeInTheDocument()
-		expect(screen.getByLabelText('Usuario')).toBeInTheDocument()
+		expect(screen.getByLabelText('Usuario o correo')).toBeInTheDocument()
 		expect(screen.getByLabelText('Contraseña')).toBeInTheDocument()
 	})
 })
