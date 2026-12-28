@@ -1,6 +1,7 @@
 export const apiRoutes = {
 	auth: {
 		register: '/api/auth/register',
+		registration: '/api/auth/registration',
 		login: '/api/auth/login',
 		refresh: '/api/auth/refresh',
 		logout: '/api/auth/logout',

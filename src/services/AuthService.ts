@@ -5,6 +5,7 @@ import { apiRequest } from './httpClient'
 export const AuthService = {
 	login: (request: LoginRequest) =>
 		apiRequest<AuthResponse>(environment.apiRoutes.auth.login, { method: 'POST', body: request }),
+	registration: () => apiRequest<{ open: boolean }>(environment.apiRoutes.auth.registration),
 	register: (request: RegisterRequest) =>
 		apiRequest<AuthResponse>(environment.apiRoutes.auth.register, { method: 'POST', body: request }),
 	refresh: (refreshToken: string) =>

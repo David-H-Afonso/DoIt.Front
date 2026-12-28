@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Navigate, useSearchParams } from 'react-router-dom'
 import { useI18n } from '@/i18n'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { login, register } from '@/store/features/auth/authSlice'
+import { AuthService } from '@/services'
 import DoItLogo from '@/components/Brand/DoItLogo'
 
 export default function LoginPage() {
@@ -14,6 +15,15 @@ export default function LoginPage() {
 	const [username, setUsername] = useState('')
 	const [displayName, setDisplayName] = useState('')
 	const [password, setPassword] = useState('')
+	// Only the first account registers itself; administrators create the rest.
+	const [registrationOpen, setRegistrationOpen] = useState(false)
+
+	useEffect(() => {
+		if (accessToken) return
+		AuthService.registration()
+			.then(({ open }) => setRegistrationOpen(open))
+			.catch(() => setRegistrationOpen(false))
+	}, [accessToken])
 
 	if (accessToken) {
 		return <Navigate to={safeReturnTo(searchParams.get('returnTo'))} replace />
@@ -58,9 +68,13 @@ export default function LoginPage() {
 					{loading ? t('common.loading') : mode === 'login' ? t('auth.login') : t('auth.register')}
 				</button>
 
-				<button className='link-action' type='button' onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>
-					{mode === 'login' ? t('auth.switchToRegister') : t('auth.switchToLogin')}
-				</button>
+				{registrationOpen ? (
+					<button className='link-action' type='button' onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>
+						{mode === 'login' ? t('auth.switchToRegister') : t('auth.switchToLogin')}
+					</button>
+				) : (
+					<small>{t('auth.askAdmin')}</small>
+				)}
 			</form>
 		</main>
 	)

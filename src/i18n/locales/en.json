@@ -24,6 +24,7 @@
     "password": "Password",
     "login": "Sign in",
     "register": "Create user",
+    "askAdmin": "No account? Ask the administrator for one.",
     "switchToRegister": "Create first user",
     "switchToLogin": "I already have a user",
     "hint": "The first created user becomes admin."

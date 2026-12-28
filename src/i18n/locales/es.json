@@ -24,6 +24,7 @@
     "password": "Contraseña",
     "login": "Entrar",
     "register": "Crear usuario",
+    "askAdmin": "¿No tienes cuenta? Pídesela a quien administra.",
     "switchToRegister": "Crear primer usuario",
     "switchToLogin": "Ya tengo usuario",
     "hint": "El primer usuario creado será admin."
